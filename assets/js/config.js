@@ -9,6 +9,6 @@ window.COLLEGE = {
   whatsappNumber: "917869231186",
 
   // Official links. Leave empty ("") and the button shows "Link will be updated soon".
-  admitCardUrl: "",
-  resultUrl: ""
+  admitCardUrl: "https://cuc.ac.in/",
+  resultUrl: "http://rss.result.hamaripariksha.com/RSS/SearchResult.aspx"
 };
