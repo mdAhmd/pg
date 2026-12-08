@@ -185,7 +185,7 @@
       ${qrMarkup(config.bundleQr, "₹100 complete bundle payment QR code")}
       <div class="sr-modal-actions"><a class="sr-button" href="${whatsappLink(message)}" target="_blank" rel="noopener">Get bundle password on WhatsApp</a></div>
       <p class="sr-manual-note">Pay using this QR, then attach your payment receipt screenshot in WhatsApp.</p>
-      <p class="sr-manual-note">only for ₹𝟸̶𝟶̶𝟶̶ ₹100</p>`);
+      <p class="sr-manual-note">Only for ₹100 <del>₹200</del> </p>`);
   }
 
   function unlockSubject(subjectSlug) {
