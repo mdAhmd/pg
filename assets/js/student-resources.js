@@ -91,7 +91,7 @@
         <div class="sr-kicker">Complete year bundle</div>
         <h3>All subjects · ${escapeHTML(typeLabel(type))}</h3>
         <p>One bundle for ${escapeHTML(program.name)}, Year ${year}. Includes all subject files in this category.</p>
-        <div class="sr-price-line"><span class="sr-price">₹100</span><span class="sr-saving">Only for ₹𝟸̶𝟶̶𝟶̶ ₹100</span></div>
+        <div class="sr-price-line"><span class="sr-price">₹100</span><span class="sr-saving">Only for <del>₹200</del> ₹100</span></div>
       </div>
       <div class="sr-bundle-action">
         <button class="sr-button" type="button" data-open-bundle>Get the ₹100 bundle</button>
