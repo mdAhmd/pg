@@ -13,7 +13,7 @@ window.STUDENT_RESOURCE_DATA = {
       name: "Commerce",
       programs: [
         { id: "bcom", name: "B.Com", years: [1, 2, 3] },
-        { id: "BFSI", name: "BFSI", years: [1, 2, 3] },
+        { id: "bfsi", name: "BFSI", years: [1, 2, 3] },
         { id: "mcom-accounting-finance", name: "M.Com. Accounting & Finance", years: [1, 2] },
         { id: "mcom-business-management", name: "M.Com. Business Management", years: [1, 2] },
         { id: "pgdca", name: "PGDCA", years: [1] }
