@@ -235,27 +235,87 @@ const currentSubjects = () => {
     window.open(subjectFile(program, year, selectedType, subject), "_blank", "noopener");
   }
 
-  function unlockBundle() {
-    const program = currentProgram();
-    const year = currentYear();
-    const expected = config.bundlePasswords?.[bundleKey(program, year, selectedType)];
-    const input = root.querySelector("#sr-bundle-password");
-    const feedback = root.querySelector("#sr-bundle-feedback");
-    if (!input || !feedback) return;
-    if (!expected) {
-      feedback.textContent = "Bundle password not configured yet. student-resources-data.js.";
-      return;
-    }
-    if (input.value !== expected) {
-      feedback.textContent = "That password does not match. Please try again.";
-      return;
-    }
-    feedback.textContent = "Password accepted. Opening the complete bundle…";
-    const link = document.createElement("a");
-    link.href = bundleFile(program, year, selectedType);
-    link.download = "";
-    link.click();
+ 
+async function unlockBundle() {
+  const program = currentProgram();
+  const year = currentYear();
+
+  const expected = config.bundlePasswords?.[
+    bundleKey(program, year, selectedType)
+  ];
+
+  const input = root.querySelector("#sr-bundle-password");
+  const feedback = root.querySelector("#sr-bundle-feedback");
+
+  if (!input || !feedback) return;
+
+  if (!expected) {
+    feedback.textContent = "Bundle password not configured yet.";
+    return;
   }
+
+  if (input.value !== expected) {
+    feedback.textContent = "Incorrect password. Please try again.";
+    return;
+  }
+
+  const subjects = currentSubjects();
+
+  if (!subjects.length) {
+    feedback.textContent = "No PDFs are available for this year.";
+    return;
+  }
+
+  feedback.textContent = "Preparing your PDF downloads...";
+
+  const files = subjects.map(subject => ({
+    name: `${slug(subject)}.pdf`,
+    url: subjectFile(program, year, selectedType, subject)
+  }));
+
+  // Verify that all PDFs exist before starting downloads.
+  const missingFiles = [];
+
+  for (const file of files) {
+    try {
+      const response = await fetch(file.url, { method: "HEAD" });
+
+      if (!response.ok) {
+        missingFiles.push(file.name);
+      }
+    } catch (error) {
+      missingFiles.push(file.name);
+    }
+  }
+
+  if (missingFiles.length) {
+    feedback.textContent =
+      `Some PDFs are missing: ${missingFiles.join(", ")}`;
+    return;
+  }
+
+  feedback.textContent =
+    "All PDFs found. Starting individual downloads...";
+
+  // Download every PDF separately.
+  for (const file of files) {
+    const link = document.createElement("a");
+
+    link.href = file.url;
+    link.download = file.name;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Small delay between downloads.
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+
+  feedback.textContent =
+    `${files.length} PDFs download requested successfully!`;
+}
+
 
   root.addEventListener("click", event => {
     const tab = event.target.closest("[data-resource-type]");
