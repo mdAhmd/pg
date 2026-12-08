@@ -181,11 +181,11 @@
       <div class="sr-kicker">Complete year bundle</div>
       <h3 id="sr-modal-title">All subjects for ₹100</h3>
       <p><b>${escapeHTML(program.name)}</b> · Year ${year}<br>${escapeHTML(typeLabel(type))} · All subjects in this resource category</p>
-      <div class="sr-price-line"><span class="sr-price">₹100</span><span class="sr-saving">Around 50% off*</span></div>
+      <div class="sr-price-line"><span class="sr-price">₹100</span><span class="sr-saving"><del>₹200</del></span></div>
       ${qrMarkup(config.bundleQr, "₹100 complete bundle payment QR code")}
       <div class="sr-modal-actions"><a class="sr-button" href="${whatsappLink(message)}" target="_blank" rel="noopener">Get bundle password on WhatsApp</a></div>
       <p class="sr-manual-note">Pay using this QR, then attach your payment receipt screenshot in WhatsApp.</p>
-      <p class="sr-manual-note">Only for ₹100 <del>₹200</del> </p>`);
+      <p class="sr-manual-note">Only for ₹100  </p>`);
   }
 
   function unlockSubject(subjectSlug) {
