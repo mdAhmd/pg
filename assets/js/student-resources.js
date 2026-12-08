@@ -39,7 +39,33 @@
   })[char]);
   const currentProgram = () => department.programs.find(item => item.id === programmeSelect.value) || department.programs[0];
   const currentYear = () => Number(yearSelect.value || 1);
-  const currentSubjects = () => currentProgram()?.subjects || department.subjects || [];
+ 
+const currentSubjects = () => {
+  const program = currentProgram();
+  if (!program) return [];
+
+  const year = currentYear();
+
+  // Create a unique key for the selected department,
+  // programme and academic year.
+  const key = `${departmentId}|${program.id}|${year}`;
+
+  // First priority: year-specific subjects.
+  const yearSubjects = config.subjectsByYear?.[key];
+
+  if (Array.isArray(yearSubjects) && yearSubjects.length > 0) {
+    return yearSubjects;
+  }
+
+  // Second priority: programme-specific subjects.
+  if (Array.isArray(program.subjects) && program.subjects.length > 0) {
+    return program.subjects;
+  }
+
+  // Final fallback: existing department subjects.
+  return department.subjects || [];
+};
+
   const resourceKey = (program, year, type, subject) => `${departmentId}|${program.id}|${year}|${type}|${slug(subject)}`;
   const bundleKey = (program, year, type) => `${departmentId}|${program.id}|${year}|${type}`;
   const fileRoot = (program, year, type) => `assets/pdfs/${departmentId}/${program.id}/year-${year}/${folderName(type)}`;
