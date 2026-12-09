@@ -257,8 +257,8 @@ window.STUDENT_RESOURCE_DATA = {
 
     "commerce|bcom|1|pyq": "pyq",
     "commerce|bcom|2|pyq": "pyq",
-    "commerce|bcom|3|pyq": "pyq"
-    "commerce|bcom|1|important": "imp",
+    "commerce|bcom|3|pyq": "pyq",
+    "commerce|bcom|1|important": "imp"
 
   }
 
